@@ -535,6 +535,7 @@ a{ color:inherit; }
 .chip-check:has(input:checked){ background:var(--accent); border-color:var(--accent); color:var(--accent-ink); }
 
 /* photo upload dropzone */
+.photo-drop-wrap{ display:flex; flex-direction:column; gap:.35rem; font-size:12.5px; font-weight:600; color:var(--text-dim); margin-bottom:1.2rem; }
 .photo-drop{
   display:flex; align-items:center; gap:1rem; padding:.9rem; border:1.5px dashed rgba(150,130,90,.4);
   border-radius:12px; cursor:pointer; background:var(--bg-raise-2); transition:border-color .2s ease, background .2s ease;
@@ -548,7 +549,7 @@ a{ color:inherit; }
 .photo-drop-text{ font-size:12.5px; color:var(--text-dim); font-weight:500; }
 .photo-drop-text strong{ color:var(--text); display:block; font-size:13.5px; margin-bottom:.15rem; }
 .photo-drop input{ display:none; }
-.photo-remove{ margin-left:auto; background:none; border:none; color:var(--paprika); cursor:pointer; font-size:12.5px; font-weight:600; }
+.photo-remove{ margin-left:auto; background:none; border:none; color:var(--paprika); cursor:pointer; font-size:12.5px; font-weight:600; position:relative; z-index:2; }
 
 .form-section{ margin-bottom:1.3rem; }
 .form-section-head{ display:flex; justify-content:space-between; align-items:center; margin-bottom:.6rem; }
@@ -831,9 +832,13 @@ a{ color:inherit; }
     <form id="recipeForm">
       <input type="hidden" id="recipeId">
 
-      <label class="field field-wide" style="margin-bottom:1.2rem;">
+      <!-- FIX: this used to be <label class="field field-wide"> wrapping the inner
+           <label class="photo-drop"> — nested labels are invalid HTML and were
+           what broke the "open gallery" click. Now it's a plain div wrapper, and
+           only the inner label (which contains the file input) is a label. -->
+      <div class="photo-drop-wrap">
         <span>Photo of the dish</span>
-        <label class="photo-drop" id="photoDrop">
+        <label class="photo-drop" id="photoDrop" for="f_photo">
           <div class="photo-drop-preview" id="photoPreview">📷</div>
           <div class="photo-drop-text">
             <strong>Click to add a photo</strong>
@@ -842,7 +847,7 @@ a{ color:inherit; }
           <button type="button" class="photo-remove" id="photoRemoveBtn" hidden>Remove</button>
           <input type="file" id="f_photo" accept="image/*">
         </label>
-      </label>
+      </div>
 
       <div class="form-grid">
         <label class="field field-wide">
